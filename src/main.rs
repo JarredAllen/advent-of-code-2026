@@ -55,7 +55,7 @@ macro_rules! days {
                 easy: [< day $day >]::easy,
                 hard: [< day $day >]::hard,
             },
-        ),+];
+        )+];
     );};
 }
-days![1];
+days![1, 2];

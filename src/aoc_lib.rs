@@ -86,12 +86,22 @@ impl AocSession {
             })
             .expect("Missing expected `<article>` in response")
             .inner_text(response_parser);
-        if let Some(rbrace_idx) = response_prose.rfind(" [Return") {
+        let response_prose = if let Some(rbrace_idx) = response_prose.rfind(" [Return") {
             response_prose[..rbrace_idx].to_owned()
         } else {
             response_prose.into_owned()
-        }
-        .replace("  ", " ")
+        };
+        let response_prose = if let Some(rbrace_idx) = response_prose.rfind(" [Share") {
+            response_prose[..rbrace_idx].to_owned()
+        } else {
+            response_prose
+        };
+        let response_prose = if let Some(rbrace_idx) = response_prose.rfind(" [Continue") {
+            response_prose[..rbrace_idx].to_owned()
+        } else {
+            response_prose
+        };
+        response_prose.replace("\n", " ").replace("  ", " ")
     }
 }
 

@@ -58,4 +58,4 @@ macro_rules! days {
         )+];
     );};
 }
-days![1, 2, 3];
+days![01, 02, 03];
